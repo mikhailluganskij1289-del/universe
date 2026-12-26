@@ -302,7 +302,7 @@ body.light.winter .winter-greeting small{color:#526b78}
  </div>
 </section>
 <section id="notifications" class="page"><h2 class="heading">Уведомления</h2><div class="card"><div class="list-item">🌌 <span>Добро пожаловать в UNIVERSE!</span></div><div class="list-item">✨ <span>Здесь будут появляться новые уведомления</span></div></div></section>
-<section id="settings" class="page"><h2 class="heading">Настройки</h2><div class="card"><div class="list-item" onclick="openPersonalData()" style="cursor:pointer">👤 <span>Личные данные</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('registration')" style="cursor:pointer">🔐 <span>Вход и регистрация</span><span class="muted">›</span></div><div class="list-item"><span>🌗 Тема оформления</span><button class="secondary" id="themeToggle" onclick="toggleTheme()">Тёмная</button></div><div class="list-item"><span>🎄 Зимнее оформление</span><button class="secondary" id="winterSettingsToggle" onclick="toggleWinterMode()">Выключено</button></div><div class="list-item"><span>⌘ Режим управления</span><button class="secondary" id="modeToggle" onclick="toggleMode()">Terminal</button></div><div class="list-item" onclick="showPage('feedback')" style="cursor:pointer">💡 <span>Книга предложений</span><span class="muted">›</span></div><div class="list-item"><span>🔒 Кто может звонить</span><select id="callPrivacy" class="field" style="width:auto;margin:0" onchange="saveCallPrivacy()"><option value="all">Все</option><option value="none">Никто</option></select></div><div class="list-item" onclick="showPage('calls')" style="cursor:pointer">☎ <span>Настройки звонков</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('ranks')" style="cursor:pointer">👑 <span>UNI RANKS</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('levels')" style="cursor:pointer">⭐ <span>UNI LEVELS</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('badges')" style="cursor:pointer">🏆 <span>UNI BADGES</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('staff')" style="cursor:pointer">🛡️ <span>UNI STAFF</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('changelog')" style="cursor:pointer">📋 <span>UNI CHANGELOG</span><span class="muted">›</span></div><div class="list-item"><span>ℹ️ О приложении</span><span class="muted">v3.0 · Dual Mode</span></div></div></section>
+<section id="settings" class="page"><h2 class="heading">Настройки</h2><div class="card"><div class="list-item" onclick="openPersonalData()" style="cursor:pointer">👤 <span>Личные данные</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('registration')" style="cursor:pointer">🔐 <span>Вход и регистрация</span><span class="muted">›</span></div><div class="list-item"><span>🌗 Тема оформления</span><button class="secondary" id="themeToggle" onclick="toggleTheme()">Тёмная</button></div><div class="list-item"><span>🎄 Зимнее оформление</span><button class="secondary" id="winterSettingsToggle" onclick="toggleWinterMode()">Выключено</button></div><div class="list-item"><span>⌘ Режим управления</span><button class="secondary" id="modeToggleSettings" onclick="toggleMode()">Terminal</button></div><div class="list-item" onclick="showPage('feedback')" style="cursor:pointer">💡 <span>Книга предложений</span><span class="muted">›</span></div><div class="list-item"><span>🔒 Кто может звонить</span><select id="callPrivacy" class="field" style="width:auto;margin:0" onchange="saveCallPrivacy()"><option value="all">Все</option><option value="none">Никто</option></select></div><div class="list-item" onclick="showPage('calls')" style="cursor:pointer">☎ <span>Настройки звонков</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('ranks')" style="cursor:pointer">👑 <span>UNI RANKS</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('levels')" style="cursor:pointer">⭐ <span>UNI LEVELS</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('badges')" style="cursor:pointer">🏆 <span>UNI BADGES</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('staff')" style="cursor:pointer">🛡️ <span>UNI STAFF</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('changelog')" style="cursor:pointer">📋 <span>UNI CHANGELOG</span><span class="muted">›</span></div><div class="list-item"><span>ℹ️ О приложении</span><span class="muted">v3.0 · Dual Mode</span></div></div></section>
 </main>
 <nav class="nav"><div class="nav-inner">
  <button class="nav-item active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span><span>Главная</span></button>
@@ -312,28 +312,42 @@ body.light.winter .winter-greeting small{color:#526b78}
  <button class="nav-item" data-page="profile" onclick="showPage('profile')"><span class="ico">●</span><span>Профиль</span></button>
 </div></nav>
 <div id="toast" class="toast"></div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, addDoc, query, orderBy, limit, onSnapshot, where, updateDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDCyrMVJ7rA_W0B2PHteqxmi8Y5Z2poBVg",
-  authDomain: "universe-192fc.firebaseapp.com",
-  projectId: "universe-192fc",
-  storageBucket: "universe-192fc.firebasestorage.app",
-  messagingSenderId: "830776532395",
-  appId: "1:830776532395:web:c7fbe51b95ad1e9d7a46ee",
-  measurementId: "G-07SWNNJGEW"
-};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),googleProvider=new GoogleAuthProvider();
-let currentUser=null,confirmationResult=null,recaptchaVerifier=null,emailMode='signup';
-const demoPosts=[
- {name:"UNIVERSE",handle:"@universe",time:"12 минут назад",text:"Добро пожаловать! Здесь каждый может создать собственное пространство. ✨",likes:24,comments:5,art:false},
- {name:"Сообщество",handle:"@community",time:"1 час назад",text:"Наша вселенная становится больше с каждым новым знакомством. 🌌",likes:51,comments:12,art:true}
-];
-let posts=[...demoPosts],mine=[],personalData={name:'Гость',handle:'guest',bio:'Войди, чтобы сохранить свой профиль.'};
-const $=id=>document.getElementById(id);
-window.showPage=function(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='terminal')setTimeout(()=>$('commandInput')?.focus(),100);};
-function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-let toastTimer;window.toast=function(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3
+<script>
+/* Базовые обработчики интерфейса. Они запускаются даже если Firebase-модуль
+   не загрузился из сети; при успешном запуске основной модуль заменит их. */
+(function(){
+  const byId = id => document.getElementById(id);
+  window.showPage = function(id){
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+    window.scrollTo({top:0, behavior:'smooth'});
+    if(id === 'terminal') setTimeout(() => byId('commandInput')?.focus(), 100);
+  };
+  window.toast = function(message){
+    const el = byId('toast'); if(!el) return;
+    el.textContent = message; el.style.display = 'block';
+    clearTimeout(window.__universeToastTimer);
+    window.__universeToastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
+  };
+  window.toggleTheme = function(){
+    document.body.classList.toggle('light');
+    const light = document.body.classList.contains('light');
+    try { localStorage.setItem('universe-theme', light ? 'light' : 'dark'); } catch(e) {}
+    const button = byId('themeToggle'); if(button) button.textContent = light ? 'Светлая' : 'Тёмная';
+  };
+  window.toggleWinterMode = function(force){
+    const enabled = typeof force === 'boolean' ? force : !document.body.classList.contains('winter');
+    document.body.classList.toggle('winter', enabled);
+    try { localStorage.setItem('universe-winter', enabled ? 'on' : 'off'); } catch(e) {}
+    const top = byId('winterToggle'), setting = byId('winterSettingsToggle');
+    if(top) top.textContent = enabled ? '🎄' : '❄️';
+    if(setting) setting.textContent = enabled ? 'Включено' : 'Выключено';
+    window.toast(enabled ? 'Зимнее оформление включено ❄️' : 'Обычное оформление включено');
+  };
+  window.toggleMode = function(){
+    const terminal = !document.body.classList.contains('terminal-mode');
+    document.body.classList.toggle('terminal-mode', terminal);
+    try { localStorage.setItem('universe-mode', terminal ? 'terminal' : 'classic'); } catch(e) {}
+    const label = byId('modeLabel'); if(label) label.textContent = terminal ? 'TERMINAL' : 'CLASSIC';
+    const top = byId('modeToggle'), setting = byId('modeToggleSettings');
+    if(top) top.textContent = terminal 
