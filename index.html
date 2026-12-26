@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090914">
-<title>UNIVERSE</title>
+<title>UNIVERSE 2.0 -- THE REBIRTH</title>
 <style>
 :root{--bg:#090914;--panel:#111120;--panel2:#17172a;--line:#292941;--text:#f4f2ff;--muted:#a6a3bd;--accent:#9b82ff;--accent2:#6d8cff;--gradient:linear-gradient(110deg,#9b82ff,#668cff)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif;padding-bottom:88px}
 button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}
-.topbar{height:66px;position:sticky;top:0;z-index:5;background:#090914eF;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 760px)/2))}
+.topbar{height:66px;position:sticky;top:0;z-index:5;background:#090914ef;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 760px)/2))}
 .logo{font-size:23px;font-weight:900;letter-spacing:2px;background:var(--gradient);color:transparent;background-clip:text}.top-actions{display:flex;gap:9px}.icon-btn{width:39px;height:39px;border-radius:13px;background:var(--panel2);font-size:18px}
 main{max-width:720px;margin:22px auto;padding:0 15px}.page{display:none}.page.active{display:block}.heading{font-size:23px;margin:8px 0 18px}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
 .welcome{background:radial-gradient(circle at 90% 10%,#51418b66,transparent 40%),linear-gradient(135deg,#17152d,#101326);padding:22px}.welcome h1{margin:0 0 8px;font-size:27px}.welcome p{color:#c4c0dc;line-height:1.5;margin:0}
@@ -22,7 +22,7 @@ main{max-width:720px;margin:22px auto;padding:0 15px}.page{display:none}.page.ac
 .field{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--text);outline:none;margin:7px 0}.field:focus{border-color:var(--accent)}textarea.field{resize:vertical;min-height:100px}
 .primary{background:var(--gradient);color:white;padding:12px 18px;border-radius:13px;font-weight:bold}.secondary{background:var(--panel2);padding:10px 14px;border-radius:12px}
 .profile-cover{height:125px;border-radius:16px;background:radial-gradient(circle at 70% 30%,#7763c8,transparent 35%),linear-gradient(120deg,#1c2144,#30204a);margin-bottom:-35px}.profile-info{display:flex;align-items:end;gap:13px;padding:0 10px}.profile-info .avatar{width:76px;height:76px;border:4px solid var(--panel);font-size:24px}.stats{display:flex;gap:22px;margin:17px 0 4px}.stats b{display:block;font-size:18px}.stats span{font-size:12px;color:var(--muted)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.list-item{padding:14px 2px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.list-item:last-child{border:0}.bubble{margin-left:auto;background:#735be0;color:white;border-radius:20px;padding:3px 8px;font-size:11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.list-item{padding:14px 2px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.list-item:last-child{border:0}
 .empty{text-align:center;padding:35px 15px;color:var(--muted)}.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#282544;padding:11px 16px;border-radius:12px;display:none;z-index:20;max-width:90%;white-space:normal;text-align:center}
 body.light{--bg:#f3f4fb;--panel:#fff;--panel2:#eef0fa;--line:#dfe1ef;--text:#202039;--muted:#70728d;--accent:#7659df;--accent2:#5276df;background:var(--bg);color:var(--text)}
 body.light .topbar{background:#f3f4fbee}body.light .nav{background:#ffffffed}
@@ -32,26 +32,255 @@ body.light .profile-cover{background:radial-gradient(circle at 70% 30%,#b7a6ff,t
 .auth-status{font-size:13px;padding:10px 12px;background:var(--panel2);border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
 .auth-tabs{display:flex;gap:8px;margin:12px 0}.auth-tabs button{flex:1}.auth-tabs button.active{outline:2px solid var(--accent)}
 #recaptcha-container{margin:10px 0;min-height:0}
-@media(min-width:700px){body{padding-bottom:90px}.nav{bottom:15px;left:50%;right:auto;transform:translateX(-50%);width:min(700px,calc(100% - 30px));border:1px solid var(--line);border-radius:20px;padding-bottom:9px}.topbar{padding-left:max(25px,calc((100vw - 720px)/2));padding-right:max(25px,calc((100vw - 720px)/2))}}
+.terminal-card{background:#080b12;border:1px solid #273448;border-radius:18px;padding:15px;box-shadow:0 12px 35px #0003}
+.terminal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;font-size:13px;color:#9ba9c3}
+.terminal-screen{height:48vh;min-height:260px;max-height:520px;overflow:auto;background:#05070d;border:1px solid #1c2939;border-radius:12px;padding:13px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.term-line{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 5px}.term-prompt{color:#69e6a5}.term-command{color:#e9eaff}.term-output{color:#a9b5ca}.term-error{color:#ff929d}.term-success{color:#70e4a1}
+.terminal-form{display:flex;gap:8px;margin-top:10px}.terminal-form input{flex:1;min-width:0;background:#101725;border:1px solid #2a3a51;border-radius:11px;padding:13px;color:#eaf0ff;outline:none;font:13px ui-monospace,monospace}.terminal-form input:focus{border-color:#8e7aff}.terminal-form button{background:linear-gradient(110deg,#7659d9,#477bc4);border-radius:11px;padding:0 16px;font-weight:bold}
+.command-hints{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.command-hints button{background:#151c2b;color:#b9c7df;border:1px solid #29364a;border-radius:9px;padding:7px 9px;font:12px ui-monospace,monospace}
+.mode-pill{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:6px 9px;color:var(--muted)}
+body.terminal-mode .nav{display:none}body.terminal-mode{padding-bottom:20px}
+@media(min-width:700px){body{padding-bottom:90px}.nav{bottom:15px;left:50%;right:auto;transform:translateX(-50%);width:min(700px,calc(100% - 30px));border:1px solid var(--line);border-radius:20px;padding-bottom:9px}.topbar{padding-left:max(25px,calc((100vw - 720px)/2));padding-right:max(25px,calc((100vw - 720px)/2))}body.terminal-mode{padding-bottom:20px}}
+
+/* NEON homepage refresh */
+:root{--bg:#080710;--panel:#12101d;--panel2:#1a1728;--line:#302641;--text:#f8f5ff;--muted:#aaa0bd;--accent:#b45cff;--accent2:#7d5cff;--gradient:linear-gradient(110deg,#d34cff,#805bff 55%,#4b7dff)}
+body{background:radial-gradient(ellipse at 50% -20%,#3a155a55,transparent 55%),var(--bg)}
+.topbar{background:#090711ef;border-bottom-color:#352343}
+.logo{background-image:linear-gradient(100deg,#f06bff,#a76bff 55%,#6e91ff)}
+.icon-btn{background:#1a1425;border:1px solid #382449;box-shadow:inset 0 0 18px #9b42ff0b}
+main{max-width:760px}
+.card{background:linear-gradient(145deg,#171322,#100e19);border-color:#30233e;box-shadow:0 10px 28px #0002}
+.neon-hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;margin:5px 0 27px;padding:27px 23px 24px;border:1px solid #633a83;border-radius:25px;background:radial-gradient(ellipse at 83% 25%,#a33eff55,transparent 34%),radial-gradient(ellipse at 72% 95%,#4c3bba55,transparent 40%),linear-gradient(135deg,#1b1028,#100d1d 60%,#111026);box-shadow:0 16px 50px #6b2ca522,inset 0 0 35px #a94cff0b}
+.hero-topline{position:relative;z-index:2;display:flex;align-items:center;gap:8px;color:#cbb4e5;font-size:10px;font-weight:800;letter-spacing:1.7px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#a8ffbd;box-shadow:0 0 10px #8cffb5}
+.hero-orbit{margin-left:auto;color:#dc8cff;font-size:22px}
+.neon-hero h1{position:relative;z-index:2;font-size:clamp(34px,8vw,51px);line-height:1.02;letter-spacing:-1.8px;margin:28px 0 12px;font-weight:900}
+.neon-hero h1 span{color:#d18aff;text-shadow:0 0 22px #a73cff77}
+.neon-hero p{position:relative;z-index:2;max-width:390px;color:#c2b6d2;line-height:1.55;margin:0;font-size:14px}
+.hero-actions{position:relative;z-index:2;display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-main-btn,.hero-ghost-btn{border-radius:12px;padding:12px 15px;font-weight:700;font-size:13px}
+.hero-main-btn{background:linear-gradient(110deg,#d34cff,#815cff);box-shadow:0 5px 22px #9e43e855;color:white}
+.hero-main-btn span{margin-left:12px}
+.hero-ghost-btn{background:#ffffff0b;border:1px solid #67447b;color:#eee2ff}
+.hero-glow{position:absolute;z-index:0;width:200px;height:200px;right:-70px;bottom:-100px;border-radius:50%;background:#8b39ff66;filter:blur(48px)}
+.hero-planet{position:absolute;z-index:1;width:118px;height:118px;right:28px;top:92px;border-radius:50%;background:radial-gradient(circle at 32% 27%,#f3b6ff,#b35bfa 30%,#6333b7 65%,#241344 100%);box-shadow:0 0 35px #a34bff77,inset -15px -18px 28px #170b2c;opacity:.68}
+.hero-planet:after{content:"";position:absolute;width:160px;height:42px;left:-21px;top:38px;border:7px solid #d7a5ff99;border-left-color:#8b5bdb88;border-right-color:#f1c8ffcc;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 12px #bc72ff88}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.home-section-head h2{font-size:21px;margin:4px 0 0;letter-spacing:-.4px}
+.eyebrow{font-size:9px;letter-spacing:1.7px;color:#a879d7;font-weight:800}
+.online-tag{vertical-align:middle;margin-left:5px;padding:4px 7px;border-radius:20px;background:#163326;color:#8ef0b0;font-size:9px;letter-spacing:.8px}
+.text-link{background:none;color:#c38aff;font-size:11px;padding:6px 0}
+.pluto-banner{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:14px;margin-bottom:27px;border-radius:16px;border:1px solid #4b3264;background:linear-gradient(110deg,#1b1429,#171326 65%,#211339);box-shadow:0 8px 25px #8a35ff12}
+.pluto-symbol{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#d34cff,#775cff);font-size:22px;box-shadow:0 0 20px #a44cff55}
+.pluto-copy{display:flex;flex:1;flex-direction:column;gap:5px}.pluto-copy b{font-size:13px}.pluto-copy small{font-size:11px;color:#a99abf}.pluto-arrow{font-size:20px;color:#d18aff}
+.neon-stories{padding-top:3px}.neon-stories .story-ring{background:linear-gradient(135deg,#e04cff,#775cff);box-shadow:0 0 15px #9b48ff33}.neon-stories .story-ring span{background:#171225}
+.neon-composer{display:flex;align-items:center;gap:11px;padding:13px;margin:3px 0 14px;border:1px solid #342642;border-radius:17px;background:#14101d}
+.neon-composer>button{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;text-align:left;padding:11px 13px;border-radius:12px;background:#211a2e;color:#b5a9c5;font-size:12px}
+.neon-composer>button b{font-size:19px;color:#d18aff}
+.idea-strip{display:flex;align-items:center;gap:10px;margin:18px 0 4px;padding:13px;border-radius:15px;border:1px solid #3b2b4d;background:linear-gradient(110deg,#1b1428,#12101d)}
+.idea-strip>span{font-size:22px}.idea-strip div{display:flex;flex:1;flex-direction:column;gap:4px}.idea-strip b{font-size:12px}.idea-strip small{font-size:10px;color:#a99abf}.idea-strip button{padding:9px 11px;border-radius:10px;background:#35204b;color:#e2c4ff;font-size:10px;font-weight:bold}
+.nav{background:#100c19f2;border-top-color:#382544;box-shadow:0 -8px 30px #0005}
+.nav-item{color:#887b9d;font-size:10px;min-width:54px}
+.nav-item .ico{font-size:22px;line-height:25px;color:#a99abf}
+.nav-item.active{color:#e2b0ff;text-shadow:0 0 12px #c35cff55}
+.nav-item.active .ico{color:#d18aff}
+.nav-item.create .ico{width:39px;height:31px;border-radius:11px;background:linear-gradient(110deg,#d34cff,#805bff);color:#fff;box-shadow:0 0 17px #a747ff66}
+body.light{background:var(--bg)}
+body.light .neon-hero{background:linear-gradient(135deg,#eee0ff,#e5e3ff);border-color:#c6a8e8}
+body.light .neon-hero h1 span{color:#8750c5;text-shadow:none}
+body.light .neon-hero p{color:#55466a}
+body.light .hero-topline{color:#76569b}
+body.light .pluto-banner,body.light .neon-composer,body.light .idea-strip{background:var(--panel);border-color:var(--line)}
+body.light .pluto-copy small,body.light .idea-strip small{color:var(--muted)}
+body.light .neon-composer>button{background:var(--panel2);color:var(--muted)}
+body.light .nav{background:#ffffffed}
+@media(max-width:430px){.neon-hero{padding:23px 18px;min-height:290px}.hero-planet{right:-20px;top:112px;width:100px;height:100px;opacity:.5}.neon-hero h1{font-size:38px}.home-section-head h2{font-size:19px}.idea-strip{gap:8px}.idea-strip button{padding:8px}}
+
+
+.photo-picker{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border:1px dashed #76509a;border-radius:15px;background:#1b1427;color:var(--text);margin:5px 0 10px}
+.photo-picker-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#d34cff,#805bff);font-size:23px;color:white}
+.photo-picker>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:5px}.photo-picker b{font-size:13px}.photo-picker small{font-size:11px;color:var(--muted)}.photo-plus{font-size:23px;color:#d18aff}
+.post-image-preview{position:relative;margin:12px 0 5px}.post-image-preview[hidden]{display:none}.post-image-preview img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:15px;background:#080710}
+.remove-photo{position:absolute;right:9px;top:9px;width:34px;height:34px;border-radius:50%;background:#080710d9;color:white;font-size:24px;line-height:1}
+.photo-note{font-size:11px;line-height:1.5;margin:8px 2px 15px}
+.publish-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.publish-row .muted{font-size:11px}
+.published-photo{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:14px;background:#080710;margin:12px 0}
+button:disabled{opacity:.65;cursor:wait}
+body.light .photo-picker{background:#f4edff;border-color:#b89bdc}
+
+
+/* UNIVERSE 2.0 additions */
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.feature-tile{min-height:108px;text-align:left;padding:14px;border:1px solid #49305e;border-radius:17px;background:linear-gradient(145deg,#21152e,#12101d);color:var(--text)}
+.feature-tile b{display:block;margin:9px 0 4px}.feature-tile small{color:var(--muted);line-height:1.35}.feature-icon{font-size:23px}
+.profile-banner{width:100%;border:1px dashed #7955a0;border-radius:14px;padding:13px;background:var(--panel2);color:var(--text);text-align:left;margin:8px 0}
+.story-card{min-width:110px;height:150px;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#7a36a8,#29235d);border:1px solid #9e69c8;color:white}
+.club-card{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--panel2);margin:10px 0}
+.call-screen{background:radial-gradient(circle at 50% 20%,#7132a955,transparent 55%),#080710;border:1px solid #4b2d61;border-radius:20px;padding:22px;text-align:center;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px}
+.call-avatar{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d34cff,#4b7dff);font-size:34px;font-weight:900}
+.call-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.call-controls button{width:54px;height:54px;border-radius:50%;background:#282039;font-size:21px}.call-controls .hangup{background:#b72d55}
+#remoteVideo,#localVideo{width:100%;max-height:260px;background:#090711;border-radius:14px;object-fit:cover}#localVideo{max-width:110px;position:absolute;right:26px;bottom:25px;border:2px solid #9b82ff}
+body.light .feature-tile,body.light .club-card{background:#fff;border-color:#ddd1ee}
+@media(max-width:420px){.feature-grid{gap:8px}.feature-tile{padding:11px;min-height:100px}}
+
+
+/* UNIVERSE WINTER EDITION */
+body.winter{
+  --accent:#e6c878;--accent2:#8fc9e8;
+  --gradient:linear-gradient(110deg,#f2d88a,#9ed9f4);
+  --bg:#07111d;--panel:#101e2c;--panel2:#172a3b;--line:#2b4558;
+  background:
+    radial-gradient(ellipse at 12% 0%,#1b46604d,transparent 38%),
+    radial-gradient(ellipse at 90% 15%,#8b24352b,transparent 32%),var(--bg);
+}
+body.winter .topbar{background:#07111ded;border-bottom-color:#486174}
+body.winter .logo{background-image:linear-gradient(100deg,#f4d98d,#fff3c5,#9bdcf5);background-clip:text}
+body.winter .neon-hero,.winter .welcome{
+  background:
+    radial-gradient(circle at 90% 8%,#d7b85c33,transparent 35%),
+    linear-gradient(135deg,#102b3b,#17243a 58%,#3b1d2b);
+  border:1px solid #b99b584f;
+}
+body.winter .hero-topline,body.winter .eyebrow{color:#e9d69b}
+body.winter .hero-main-btn,body.winter .primary{background:linear-gradient(110deg,#b88d42,#e6cf8a);color:#17202a}
+body.winter .story-ring{background:linear-gradient(135deg,#e8ce82,#a5d9ef,#b94e59)}
+body.winter .avatar{background:linear-gradient(135deg,#b94e59,#d7b967,#5d9ab7)}
+body.winter .nav{border-color:#536c7d}
+body.winter .nav-item.active{color:#f0d78e}
+body.winter .icon-btn.winter-active{background:#263d4b;border:1px solid #d7bd77}
+#winterSnow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden;display:none}
+body.winter #winterSnow{display:block}
+#winterSnow:before,#winterSnow:after{
+ content:"";position:absolute;inset:-100% 0 0;
+ background-image:
+ radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),
+ radial-gradient(2px 2px at 90px 120px,#dff5ff 98%,transparent),
+ radial-gradient(3px 3px at 160px 70px,#fff 98%,transparent),
+ radial-gradient(2px 2px at 230px 190px,#fff 98%,transparent),
+ radial-gradient(2px 2px at 310px 45px,#dff5ff 98%,transparent);
+ background-size:360px 240px;opacity:.48;animation:winter-fall 18s linear infinite;
+}
+#winterSnow:after{background-size:520px 330px;opacity:.28;filter:blur(1px);animation-duration:27s;animation-delay:-9s}
+@keyframes winter-fall{from{transform:translateY(-15%)}to{transform:translateY(55%)}}
+.winter-greeting{
+ position:relative;overflow:hidden;margin:0 0 16px;padding:13px 15px;border-radius:16px;
+ border:1px solid #c7ae694d;background:linear-gradient(110deg,#173a4a,#382333);
+ color:#f7e9bd;display:flex;align-items:center;justify-content:space-between;gap:10px
+}
+.winter-greeting b{display:block;font-size:14px}.winter-greeting small{display:block;color:#d5dce0;margin-top:4px}
+.winter-greeting .winter-tree{font-size:30px;filter:drop-shadow(0 0 9px #e4ca7a)}
+#winterCountdown{font-variant-numeric:tabular-nums;color:#f3d98b;font-weight:700}
+body.light.winter{--bg:#edf5f8;--panel:#fff;--panel2:#e8f1f5;--line:#cbdde5;--text:#243746;--muted:#647985;background:linear-gradient(145deg,#eff8fc,#fff8e8)}
+body.light.winter .topbar{background:#f4fbf8ed}
+body.light.winter .winter-greeting{background:linear-gradient(110deg,#dceef2,#f7e8d1);color:#334b59}
+body.light.winter .winter-greeting small{color:#526b78}
+@media(prefers-reduced-motion:reduce){body.winter #winterSnow:before,body.winter #winterSnow:after{animation:none}}
+
+
+/* UNIVERSE 2.1 systems */
+.system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.system-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--text);min-height:105px}
+.system-card b{display:block;margin:7px 0 4px}.system-card small{color:var(--muted);line-height:1.35}
+.rank-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid currentColor;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;letter-spacing:.3px;margin-top:5px}
+.rank-helper{color:#65baff}.rank-senior-helper{color:#48d6c2}.rank-lord{color:#b49aff}.rank-baron{color:#e7c36a}.rank-admin{color:#ff7777}.rank-creator{color:#f1a9ff;text-shadow:0 0 12px #d16aff66}
+.music-player{border:1px solid var(--line);border-radius:20px;padding:18px;background:radial-gradient(circle at 90% 10%,#8555c944,transparent 42%),var(--panel2);margin:12px 0}
+.music-art{width:100%;aspect-ratio:1.7;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#24123f,#17294b 55%,#5a2b68);font-size:58px;margin-bottom:14px}
+.music-controls{display:flex;align-items:center;justify-content:center;gap:15px;margin:13px 0}.music-controls button{background:var(--panel);border:1px solid var(--line);border-radius:50%;width:43px;height:43px;font-size:18px}.music-controls button.play{width:54px;height:54px;background:var(--gradient);color:#151020;font-weight:bold}
+.music-track{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin:7px 0;background:var(--panel2)}.music-track .track-info{flex:1;min-width:0}.music-track small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.rank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.rank-row:last-child{border-bottom:0}
+.xp-bar{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden}.xp-bar span{display:block;height:100%;background:var(--gradient);width:0}
+.admin-only-note{border:1px dashed #a78bfa;border-radius:12px;padding:12px;color:var(--muted);font-size:12px;line-height:1.45}
+@media(max-width:420px){.system-grid{gap:8px}.system-card{padding:11px;min-height:100px}}
+
 </style>
 </head>
 <body>
-<header class="topbar"><div class="logo">✦ UNIVERSE</div><div class="top-actions"><button class="icon-btn" onclick="showPage('ai')" aria-label="Pluto">✦</button><button class="icon-btn" onclick="showPage('notifications')" aria-label="Уведомления">♧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="Настройки">⚙</button></div></header>
+<header class="topbar"><div class="logo">✦ UNIVERSE</div><div class="top-actions"><span class="mode-pill" id="modeLabel">CLASSIC</span><button class="icon-btn" id="modeToggle" onclick="toggleMode()" aria-label="Переключить режим" title="Переключить режим">⌘</button><button class="icon-btn" id="winterToggle" onclick="toggleWinterMode()" aria-label="Зимнее оформление" title="Включить зимнее оформление">❄️</button><button class="icon-btn" onclick="showPage('notifications')" aria-label="Уведомления">🔔</button><button class="icon-btn" onclick="showPage('settings')" aria-label="Настройки">⚙</button></div></header>
+<div id="winterSnow" aria-hidden="true"></div>
 <main>
 <section id="home" class="page active">
- <div class="card welcome"><h1>Твой мир. Твоя вселенная.</h1><p>Делись моментами, находи единомышленников и создавай собственное пространство.</p></div>
- <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px"><div><b>✦ Pluto</b><div class="muted" style="font-size:13px;margin-top:4px">Твой помощник уже здесь</div></div><button class="primary" onclick="showPage('ai')">Открыть чат</button></div>
- <div class="row" style="margin:0 2px 12px"><span class="muted">Есть идея для UNIVERSE?</span><button class="secondary" onclick="showPage('feedback')">💡 Предложить</button></div>
- <div class="stories"><div class="story"><div class="story-ring"><span>＋</span></div>Ваша история</div><div class="story"><div class="story-ring"><span>✦</span></div>UNIVERSE</div></div>
- <div class="card composer"><div class="avatar" id="composerAvatar">U</div><button onclick="showPage('create')">Что нового во Вселенной?</button></div><div id="feed"></div>
+ <div class="winter-greeting" id="winterGreeting">
+  <div><b>❄️ UNIVERSE WINTER EDITION</b><small>Пусть эта зима будет частью твоей вселенной · До Нового года: <span id="winterCountdown">считаем…</span></small></div>
+  <span class="winter-tree">🎄</span>
+ </div>
+ <div class="neon-hero">
+  <div class="hero-topline"><span class="live-dot"></span> ТВОЁ ПРОСТРАНСТВО В СЕТИ <span class="hero-orbit">✦</span></div>
+  <h1>Твой мир.<br><span>Твои правила.</span></h1>
+  <p>Открывай новое, делись моментами и собирай свою вселенную в одном месте.</p>
+  <div class="hero-actions"><button class="hero-main-btn" onclick="showPage('explore')">Исследовать <span>↗</span></button><button class="hero-ghost-btn" onclick="showPage('create')">＋ Создать пост</button></div>
+  <div class="hero-glow"></div><div class="hero-planet"></div>
+ </div>
+ <div class="home-section-head"><div><span class="eyebrow">ТВОЙ ПОМОЩНИК</span><h2>Pluto <span class="online-tag">ONLINE</span></h2></div><button class="text-link" onclick="showPage('ai')">Открыть чат ↗</button></div>
+ <button class="pluto-banner" onclick="showPage('ai')"><span class="pluto-symbol">✦</span><span class="pluto-copy"><b>Есть вопрос или идея?</b><small>Pluto поможет разобраться в UNIVERSE</small></span><span class="pluto-arrow">↗</span></button>
+ <div class="home-section-head"><div><span class="eyebrow">СООБЩЕСТВО</span><h2>Твоя лента</h2></div><button class="text-link" onclick="showPage('explore')">Все публикации ↗</button></div>
+ <div class="stories neon-stories"><div class="story"><div class="story-ring"><span>＋</span></div>Твоя история</div><div class="story"><div class="story-ring"><span>✦</span></div>UNIVERSE</div></div>
+ <div class="neon-composer"><div class="avatar" id="composerAvatar">U</div><button onclick="showPage('create')"><span>Что нового во Вселенной?</span><b>＋</b></button></div>
+ <div class="home-section-head"><div><span class="eyebrow">РАСШИРЯЙ СВОЮ ВСЕЛЕННУЮ</span><h2>Возможности</h2></div></div>
+ <div class="feature-grid">
+  <button class="feature-tile" onclick="showPage('stories')"><span class="feature-icon">◉</span><b>Истории</b><small>Моменты на 24 часа</small></button>
+  <button class="feature-tile" onclick="showPage('clubs')"><span class="feature-icon">✦</span><b>Клубы</b><small>Сообщества по интересам</small></button>
+  <button class="feature-tile" onclick="showPage('music')"><span class="feature-icon">♫</span><b>Музыка</b><small>Твой музыкальный статус</small></button>
+  <button class="feature-tile" onclick="showPage('saved')"><span class="feature-icon">▣</span><b>Избранное</b><small>Сохранённые публикации</small></button>
+  <button class="feature-tile" onclick="showPage('achievements')"><span class="feature-icon">🏆</span><b>Достижения</b><small>Твои успехи в UNIVERSE</small></button>
+  <button class="feature-tile" onclick="showPage('calls')"><span class="feature-icon">☎</span><b>Звонки</b><small>Голос и видео</small></button>
+  <button class="feature-tile" onclick="showPage('ranks')"><span class="feature-icon">👑</span><b>UNI RANKS</b><small>Ранги и привилегии</small></button>
+  <button class="feature-tile" onclick="showPage('control')"><span class="feature-icon">⚙</span><b>UNI CONTROL</b><small>Панель управления</small></button>
+ </div>
+ <div id="feed"></div>
+ <div class="idea-strip"><span>💡</span><div><b>Сделаем UNIVERSE лучше?</b><small>Поделись идеей в книге предложений.</small></div><button onclick="showPage('feedback')">Предложить</button></div>
 </section>
 <section id="explore" class="page"><h2 class="heading">Обзор</h2><input class="field" placeholder="Поиск публикаций и людей…" oninput="filterExplore(this.value)"><div id="explore-content"></div></section>
-<section id="create" class="page"><h2 class="heading">Создать публикацию</h2><div class="card"><label class="muted">Текст публикации</label><textarea id="postInput" class="field" placeholder="Чем хочешь поделиться?"></textarea><div class="row"><span class="muted">Публикация появится в ленте</span><button class="primary" onclick="publishPost()">Опубликовать</button></div></div></section>
-<section id="messages" class="page"><h2 class="heading">Сообщения</h2><div class="card"><div class="empty">Чаты появятся здесь, когда будут подключены сообщения между пользователями.</div></div></section>
-<section id="profile" class="page"><h2 class="heading">Мой профиль</h2><div class="card"><div class="profile-cover"></div><div class="profile-info"><div class="avatar" id="profileAvatar">U</div><div><b id="profileName">Гость</b><div class="muted" id="profileHandle">@guest</div></div></div><p class="muted" id="profileBio" style="margin:15px 10px 8px">Войди, чтобы сохранить свой профиль.</p><div class="stats"><div><b id="postCount">0</b><span>Публикации</span></div><div><b>—</b><span>Подписчики</span></div><div><b>—</b><span>Подписки</span></div></div><button class="secondary" onclick="openPersonalData()">Редактировать профиль</button><button class="primary" id="profileAuthButton" style="margin-left:7px" onclick="showPage('registration')">Войти</button><div id="my-posts" class="muted" style="margin-top:18px">Пока публикаций нет.</div></div></section>
+<section id="create" class="page">
+ <h2 class="heading">Создать публикацию</h2>
+ <div class="card create-post-card">
+  <label class="muted" for="postInput">Текст публикации</label>
+  <textarea id="postInput" class="field" maxlength="2000" placeholder="Чем хочешь поделиться?"></textarea>
+  <input id="postImageInput" type="file" accept="image/*" hidden onchange="previewPostImage(event)">
+  <button type="button" class="photo-picker" onclick="document.getElementById('postImageInput').click()"><span class="photo-picker-icon">▧</span><span><b>Добавить фотографию</b><small>Выбери снимок из галереи телефона</small></span><span class="photo-plus">＋</span></button>
+  <div id="postImagePreview" class="post-image-preview" hidden><img id="postPreviewImg" alt="Предпросмотр фотографии"><button type="button" class="remove-photo" onclick="clearPostImage()" aria-label="Удалить фото">×</button></div>
+  <p class="muted photo-note">JPG, PNG или WEBP · исходный файл до 8 МБ. Фото сжимается перед сохранением. Нужен вход в аккаунт.</p>
+  <div class="publish-row"><span class="muted">Твоя публикация появится в ленте</span><button class="primary" id="publishPostButton" onclick="publishPost()">Опубликовать ↗</button></div>
+ </div>
+</section>
+<section id="messages" class="page"><h2 class="heading">Сообщения</h2><div class="card"><p class="muted">Для начала общения укажи UID пользователя. Его можно скопировать из раздела «Аккаунт».</p><label class="muted">UID собеседника</label><input id="chatPeerUid" class="field" placeholder="Firebase UID пользователя"><button class="primary" onclick="openPeerChat()">Открыть диалог</button><button class="secondary" style="margin-left:6px" onclick="showPage('calls')">☎ Звонки</button></div><div id="peerChat" class="card"><div class="empty">Выбери собеседника, чтобы открыть диалог.</div></div></section>
+<section id="profile" class="page"><h2 class="heading">Мой профиль</h2><div class="card"><div class="profile-cover"></div><div class="profile-info"><div class="avatar" id="profileAvatar">U</div><div><b id="profileName">Гость</b><div class="muted" id="profileHandle">@guest</div></div></div><p class="muted" id="profileBio" style="margin:15px 10px 8px">Войди, чтобы сохранить свой профиль.</p><div class="stats"><div><b id="postCount">0</b><span>Публикации</span></div><div><b>--</b><span>Подписчики</span></div><div><b>--</b><span>Подписки</span></div></div><button class="secondary" onclick="openPersonalData()">Редактировать профиль</button><button class="profile-banner" onclick="showPage('music')">♫ <span id="profileMusic">Добавь музыкальный статус</span></button><div class="muted" style="font-size:12px;margin:8px 0">UID аккаунта: <span id="myUid">--</span> <button class="secondary" onclick="copyMyUid()">Копировать</button></div><button class="primary" id="profileAuthButton" style="margin-left:7px" onclick="showPage('registration')">Войти</button><div id="my-posts" class="muted" style="margin-top:18px">Пока публикаций нет.</div></div></section>
 <section id="personal" class="page"><h2 class="heading">Личные данные</h2><div class="card"><p class="muted">Чтобы сохранить профиль в облаке, сначала войди в аккаунт.</p><label class="muted">Имя</label><input class="field" id="editName" maxlength="40" placeholder="Как тебя называть?"><label class="muted">Никнейм</label><input class="field" id="editHandle" maxlength="24" placeholder="Например, universe_user"><label class="muted">О себе</label><textarea class="field" id="editBio" maxlength="160" placeholder="Расскажи немного о себе"></textarea><button class="primary" onclick="savePersonalData()">Сохранить изменения</button></div></section>
 <section id="feedback" class="page"><h2 class="heading">Книга предложений</h2><div class="card welcome"><h1>Помоги UNIVERSE стать лучше ✦</h1><p>Предлагай новые функции и делись идеями.</p></div><div class="card"><label class="muted">Твоя идея или предложение</label><textarea id="ideaInput" class="field" placeholder="Например: добавить опросы…"></textarea><div class="row"><span class="muted">Поделись своей идеей</span><button class="primary" onclick="submitIdea()">Отправить</button></div></div><h3>Предложения пользователей</h3><div id="ideas"></div></section>
-<section id="ai" class="page"><h2 class="heading">✦ Pluto</h2><div class="card welcome"><h1>Привет! Я Pluto</h1><p>Я помогу разобраться в приложении, придумать идеи и создать публикации.</p></div><div class="card"><div id="aiMessages" style="display:flex;flex-direction:column;gap:10px;min-height:190px;max-height:48vh;overflow-y:auto;padding:4px 0"><div class="card" style="background:var(--panel2);max-width:90%;margin:0"><b>Pluto</b><p style="margin:7px 0 0;line-height:1.5">Привет! ✨ Пока я работаю в демонстрационном режиме.</p></div></div><div style="display:flex;flex-wrap:wrap;gap:7px;margin:12px 0"><button class="secondary" onclick="aiQuick('Помоги придумать публикацию')">✍️ Идея для поста</button><button class="secondary" onclick="aiQuick('Что умеет UNIVERSE?')">🌌 Возможности</button><button class="secondary" onclick="aiQuick('Предложи новую функцию для приложения')">💡 Новая функция</button></div><div style="display:flex;gap:8px;align-items:flex-end"><textarea id="aiInput" class="field" rows="2" placeholder="Напиши сообщение..." style="margin:0;min-height:48px;resize:vertical"></textarea><button class="primary" onclick="sendAIMessage()">Отправить</button></div></div><p class="muted" style="font-size:12px;text-align:center">Демонстрационный режим · настоящая ИИ-модель пока не подключена</p></section>
+<section id="ai" class="page"><h2 class="heading">✦ Pluto</h2><div class="card welcome"><h1>Привет! Я Pluto</h1><p>Я помогу разобраться в приложении, придумать идеи и создать публикации. Пока работаю в демонстрационном режиме.</p></div><div class="card"><div id="aiMessages" style="display:flex;flex-direction:column;gap:10px;min-height:190px;max-height:48vh;overflow-y:auto;padding:4px 0"><div class="card" style="background:var(--panel2);max-width:90%;margin:0"><b>Pluto</b><p style="margin:7px 0 0;line-height:1.5">Привет! ✨ Настоящую ИИ-модель подключим отдельно.</p></div></div><div style="display:flex;flex-wrap:wrap;gap:7px;margin:12px 0"><button class="secondary" onclick="aiQuick('Помоги придумать публикацию')">✍️ Идея для поста</button><button class="secondary" onclick="aiQuick('Что умеет UNIVERSE?')">🌌 Возможности</button><button class="secondary" onclick="aiQuick('Предложи новую функцию для приложения')">💡 Новая функция</button></div><div style="display:flex;gap:8px;align-items:flex-end"><textarea id="aiInput" class="field" rows="2" placeholder="Напиши сообщение..." style="margin:0;min-height:48px;resize:vertical"></textarea><button class="primary" onclick="sendAIMessage()">Отправить</button></div></div></section>
+<section id="stories" class="page"><h2 class="heading">Истории</h2><div class="card"><p class="muted">Добавь короткий момент. В этой версии истории хранятся локально на этом устройстве; синхронизацию между пользователями подключим отдельным облачным хранилищем.</p><input id="storyText" class="field" maxlength="180" placeholder="Что происходит?"><button class="primary" onclick="addStory()">＋ Добавить историю</button></div><div id="storyList" class="stories"></div></section>
+<section id="clubs" class="page"><h2 class="heading">UNIVERSE Clubs</h2><div class="card"><p class="muted">Тематические пространства для общения и публикаций.</p><input id="clubName" class="field" maxlength="40" placeholder="Название клуба"><input id="clubTopic" class="field" maxlength="100" placeholder="О чём этот клуб?"><button class="primary" onclick="createClub()">Создать клуб</button></div><div id="clubList"></div></section>
+<section id="music" class="page"><h2 class="heading">♫ UNI MUSIC</h2>
+ <div class="card welcome"><h1>Твоя музыка. Твоя вселенная.</h1><p>Собирай любимые треки и слушай аудиофайлы прямо в UNIVERSE.</p></div>
+ <div class="music-player"><div class="music-art">♫</div><b id="musicNowTitle">Ничего не воспроизводится</b><p class="muted" id="musicNowArtist" style="margin:5px 0">Добавь аудиофайл из памяти устройства</p>
+ <audio id="uniAudio" controls style="width:100%;margin-top:10px"></audio>
+ <div class="music-controls"><button onclick="playPreviousTrack()" aria-label="Предыдущий">⏮</button><button class="play" onclick="toggleUniPlayback()" id="musicPlayButton" aria-label="Воспроизвести">▶</button><button onclick="playNextTrack()" aria-label="Следующий">⏭</button></div></div>
+ <div class="card"><h3>Моя библиотека</h3><p class="muted">Выбери MP3, M4A, WAV или другой поддерживаемый аудиофайл. Файлы остаются на этом устройстве и не загружаются в облако.</p>
+ <input id="musicFiles" class="field" type="file" accept="audio/*" multiple onchange="addMusicFiles(event)">
+ <div id="musicLibrary"><div class="empty">Библиотека пока пуста.</div></div></div>
+ <div class="card"><h3>Музыкальный статус профиля</h3><input id="musicTrack" class="field" maxlength="100" placeholder="Трек / исполнитель"><button class="primary" onclick="saveMusic()">Сохранить статус</button><p id="musicStatus" class="muted"></p></div>
+ </section>
+<section id="ranks" class="page"><h2 class="heading">👑 UNI RANKS</h2><div class="card"><p class="muted">Ранги UNIVERSE и их привилегии.</p><div id="myRankCard"><b>Твой ранг: </b><span id="myRankLabel" class="rank-pill rank-helper">Helper</span></div><div class="rank-row"><b class="rank-helper">Helper</b><small class="muted">Помощь пользователям</small></div><div class="rank-row"><b class="rank-senior-helper">Senior Helper</b><small class="muted">Старший помощник</small></div><div class="rank-row"><b class="rank-lord">Lord</b><small class="muted">Вклад в развитие</small></div><div class="rank-row"><b class="rank-baron">Baron</b><small class="muted">Почётный участник команды</small></div><div class="rank-row"><b class="rank-admin">Admin</b><small class="muted">Управление сообществом</small></div><div class="rank-row"><b class="rank-creator">✧CREATOR✧</b><small class="muted">Создатель UNIVERSE</small></div></div></section>
+<section id="levels" class="page"><h2 class="heading">⭐ UNI LEVELS</h2><div class="card"><h3 id="levelTitle">Уровень 1</h3><p class="muted">Опыт за активность в приложении. Пока счётчик хранится на этом устройстве.</p><div class="xp-bar"><span id="xpFill"></span></div><p id="xpText" class="muted">0 / 100 XP</p><button class="secondary" onclick="addDemoXP()">Проверить начисление XP</button></div></section>
+<section id="badges" class="page"><h2 class="heading">🏆 UNI BADGES</h2><div class="card" id="badgeList"><p class="muted">Значки за вклад, события и достижения.</p><div class="rank-row">🌱 <b>Первый шаг</b><small class="muted">Первая публикация</small></div><div class="rank-row">💡 <b>Идейный</b><small class="muted">Полезное предложение</small></div><div class="rank-row">🛠️ <b>Тестировщик</b><small class="muted">Помощь в тестировании</small></div><div class="rank-row">🌟 <b>Основатель сообщества</b><small class="muted">Вклад в UNIVERSE</small></div></div></section>
+<section id="staff" class="page"><h2 class="heading">🛡️ UNI STAFF</h2><div class="card"><p>Команда UNIVERSE</p><p class="muted">Список команды и обязанности. Назначение рангов доступно только создателю через контрольную панель.</p><div id="staffList" class="empty">Состав команды появится после назначения участников.</div></div></section>
+<section id="control" class="page"><h2 class="heading">⚙ UNI CONTROL PANEL</h2><div class="card"><p id="controlAccess" class="muted">Проверяем права доступа…</p><div id="controlTools" hidden><h3>Управление рангами</h3><label class="muted">Firebase UID пользователя</label><input id="rankTargetUid" class="field" placeholder="UID пользователя"><label class="muted">Новый ранг</label><select id="rankSelect" class="field"><option>Helper</option><option>Senior Helper</option><option>Lord</option><option>Baron</option><option>Admin</option></select><button class="primary" onclick="assignUniverseRank()">Назначить ранг</button><p class="muted" style="font-size:12px">Выдача ранга записывается в Firestore. Для реальной защиты прав обязательно ограничить запись в users/{uid} правилами Firebase.</p></div><div id="controlDenied" class="admin-only-note">Панель доступна только аккаунту создателя.</div></div></section>
+<section id="changelog" class="page"><h2 class="heading">📋 UNI CHANGELOG</h2><div class="card"><span class="rank-pill rank-creator">UNIVERSE 2.1</span><h3>THE NEXT ERA</h3><ul><li>Добавлен UNI MUSIC с локальным аудиоплеером.</li><li>Добавлена система рангов.</li><li>Добавлены UNI LEVELS и UNI BADGES.</li><li>Добавлены UNI STAFF и UNI CONTROL PANEL.</li><li>Добавлена привязка Creator к Firebase UID.</li><li>Сохранено зимнее оформление и два режима.</li></ul><p class="muted" style="font-size:12px">Некоторые функции работают локально или требуют дополнительных правил Firebase и облачной настройки.</p></div></section>
+<section id="saved" class="page"><h2 class="heading">Избранное</h2><div id="savedList" class="card"><div class="empty">Пока ничего не сохранено. Нажимай «☆» под публикациями.</div></div></section>
+<section id="achievements" class="page"><h2 class="heading">Достижения</h2><div class="card"><div class="list-item">🌱 <span><b>Первый шаг</b><br><small class="muted">Создай свою первую публикацию</small></span></div><div class="list-item">✍️ <span><b>Автор</b><br><small class="muted">Заполни описание профиля</small></span></div><div class="list-item">🌌 <span><b>Исследователь</b><br><small class="muted">Открой раздел Explore</small></span></div><p class="muted" style="font-size:12px">Достижения пока отображаются как список целей; автоматическая выдача будет подключена вместе с облачной системой активности.</p></div></section>
+<section id="calls" class="page"><h2 class="heading">UNIVERSE Calls</h2><div class="card"><p class="muted">Голосовые и видеозвонки один на один. Для вызова нужен UID собеседника. Разреши доступ к микрофону/камере, когда браузер спросит.</p><label class="muted">UID собеседника</label><input id="callPeerUid" class="field" placeholder="Firebase UID"><div class="row"><button class="primary" onclick="startUniverseCall(false)">☎ Голосовой</button><button class="primary" onclick="startUniverseCall(true)">▣ Видео</button></div><p class="muted" style="font-size:12px">Для работы нужны вход в Firebase, правила Firestore для callSessions и HTTPS. STUN помогает установить соединение; в некоторых сетях понадобится TURN-сервер.</p></div><div id="callPanel" class="call-screen"><div class="call-avatar">✦</div><b id="callTitle">UNIVERSE Calls</b><span id="callStatus" class="muted">Нет активного звонка</span><video id="remoteVideo" autoplay playsinline hidden></video><video id="localVideo" autoplay playsinline muted hidden></video><div id="incomingCallActions" hidden><button class="primary" onclick="acceptUniverseCall()">Принять</button><button class="secondary" onclick="rejectUniverseCall()">Отклонить</button></div><div class="call-controls"><button onclick="toggleCallMic()" title="Микрофон">🎙</button><button onclick="toggleCallCamera()" title="Камера">📷</button><button class="hangup" onclick="endUniverseCall()" title="Завершить">☎</button></div></div></section>
+<section id="terminal" class="page">
+ <h2 class="heading">⌘ UNIVERSE TERMINAL</h2>
+ <div class="terminal-card">
+  <div class="terminal-head"><span>UNIVERSE COMMAND INTERFACE</span><span id="terminalStatus">● ONLINE</span></div>
+  <div class="terminal-screen" id="terminalScreen" aria-live="polite">
+   <p class="term-line term-success">UNIVERSE TERMINAL v2.0</p>
+   <p class="term-line term-output">Командный режим готов. Введи /help, чтобы увидеть команды.</p>
+  </div>
+  <form class="terminal-form" id="terminalForm"><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="Введи команду, например /help"><button type="submit">RUN</button></form>
+  <div class="command-hints"><button type="button" onclick="runSuggested('/help')">/help</button><button type="button" onclick="runSuggested('/home')">/home</button><button type="button" onclick="runSuggested('/profile')">/profile</button><button type="button" onclick="runSuggested('/theme light')">/theme light</button></div>
+ </div>
+ <p class="muted" style="font-size:12px;text-align:center;margin-top:12px">Подсказка: команды начинаются со знака / · /clear очищает экран</p>
+</section>
 <section id="registration" class="page">
  <h2 class="heading">Вход и регистрация</h2><div class="card welcome"><h1>Добро пожаловать в UNIVERSE ✦</h1><p>Создай аккаунт или войди, чтобы сохранять профиль на разных устройствах.</p></div>
  <div class="card"><div class="auth-status" id="authStatus">Проверяем состояние аккаунта…</div>
@@ -61,7 +290,7 @@ body.light .profile-cover{background:radial-gradient(circle at 70% 30%,#b7a6ff,t
  <input class="field" id="authEmail" type="email" autocomplete="email" placeholder="Электронная почта">
  <input class="field" id="authPassword" type="password" autocomplete="current-password" placeholder="Пароль (не менее 6 символов)">
  <button class="primary" id="emailSubmit" style="width:100%" onclick="submitEmailAuth()">Создать аккаунт</button>
- <div class="divider"></div><h3>Вход по номеру телефона</h3>
+ <div style="height:1px;background:var(--line);margin:18px 0"></div><h3>Вход по номеру телефона</h3>
  <p class="muted" style="font-size:13px">Введи номер в международном формате, например +7XXXXXXXXXX. Firebase отправит SMS-код после проверки reCAPTCHA.</p>
  <input class="field" id="phoneNumber" type="tel" autocomplete="tel" placeholder="+7XXXXXXXXXX">
  <div id="recaptcha-container"></div>
@@ -69,18 +298,24 @@ body.light .profile-cover{background:radial-gradient(circle at 70% 30%,#b7a6ff,t
  <input class="field" id="smsCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Код из SMS">
  <button class="primary" style="width:100%" onclick="verifyPhoneCode()">Подтвердить код и войти</button>
  <button class="secondary" id="signOutButton" style="width:100%;margin-top:14px;display:none" onclick="signOutUser()">Выйти из аккаунта</button>
- <p class="muted" style="font-size:12px;margin-top:14px">При телефонном входе Google Firebase использует reCAPTCHA для защиты от автоматических запросов. Не сообщай SMS-код другим людям.</p>
+ <p class="muted" style="font-size:12px;margin-top:14px">Не сообщай SMS-код другим людям.</p>
  </div>
 </section>
 <section id="notifications" class="page"><h2 class="heading">Уведомления</h2><div class="card"><div class="list-item">🌌 <span>Добро пожаловать в UNIVERSE!</span></div><div class="list-item">✨ <span>Здесь будут появляться новые уведомления</span></div></div></section>
-<section id="settings" class="page"><h2 class="heading">Настройки</h2><div class="card"><div class="list-item" onclick="openPersonalData()" style="cursor:pointer">👤 <span>Личные данные</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('registration')" style="cursor:pointer">🔐 <span>Вход и регистрация</span><span class="muted">›</span></div><div class="list-item"><span>🌗 Тема оформления</span><button class="secondary" id="themeToggle" onclick="toggleTheme()">Тёмная</button></div><div class="list-item" onclick="showPage('feedback')" style="cursor:pointer">💡 <span>Книга предложений</span><span class="muted">›</span></div><div class="list-item"><span>ℹ️ О приложении</span><span class="muted">v2.0 Firebase</span></div></div></section>
+<section id="settings" class="page"><h2 class="heading">Настройки</h2><div class="card"><div class="list-item" onclick="openPersonalData()" style="cursor:pointer">👤 <span>Личные данные</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('registration')" style="cursor:pointer">🔐 <span>Вход и регистрация</span><span class="muted">›</span></div><div class="list-item"><span>🌗 Тема оформления</span><button class="secondary" id="themeToggle" onclick="toggleTheme()">Тёмная</button></div><div class="list-item"><span>🎄 Зимнее оформление</span><button class="secondary" id="winterSettingsToggle" onclick="toggleWinterMode()">Выключено</button></div><div class="list-item"><span>⌘ Режим управления</span><button class="secondary" id="modeToggle" onclick="toggleMode()">Terminal</button></div><div class="list-item" onclick="showPage('feedback')" style="cursor:pointer">💡 <span>Книга предложений</span><span class="muted">›</span></div><div class="list-item"><span>🔒 Кто может звонить</span><select id="callPrivacy" class="field" style="width:auto;margin:0" onchange="saveCallPrivacy()"><option value="all">Все</option><option value="none">Никто</option></select></div><div class="list-item" onclick="showPage('calls')" style="cursor:pointer">☎ <span>Настройки звонков</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('ranks')" style="cursor:pointer">👑 <span>UNI RANKS</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('levels')" style="cursor:pointer">⭐ <span>UNI LEVELS</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('badges')" style="cursor:pointer">🏆 <span>UNI BADGES</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('staff')" style="cursor:pointer">🛡️ <span>UNI STAFF</span><span class="muted">›</span></div><div class="list-item" onclick="showPage('changelog')" style="cursor:pointer">📋 <span>UNI CHANGELOG</span><span class="muted">›</span></div><div class="list-item"><span>ℹ️ О приложении</span><span class="muted">v3.0 · Dual Mode</span></div></div></section>
 </main>
-<nav class="nav"><div class="nav-inner"><button class="nav-item active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Главная</button><button class="nav-item" data-page="explore" onclick="showPage('explore')"><span class="ico">⌕</span>Обзор</button><button class="nav-item create" data-page="create" onclick="showPage('create')"><span class="ico">＋</span>Создать</button><button class="nav-item" data-page="messages" onclick="showPage('messages')"><span class="ico">✉</span>Чаты</button><button class="nav-item" data-page="profile" onclick="showPage('profile')"><span class="ico">◉</span>Профиль</button></div></nav>
+<nav class="nav"><div class="nav-inner">
+ <button class="nav-item active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span><span>Главная</span></button>
+ <button class="nav-item" data-page="explore" onclick="showPage('explore')"><span class="ico">◈</span><span>Обзор</span></button>
+ <button class="nav-item create" data-page="create" onclick="showPage('create')"><span class="ico">＋</span><span>Создать</span></button>
+ <button class="nav-item" data-page="messages" onclick="showPage('messages')"><span class="ico">▤</span><span>Чаты</span></button>
+ <button class="nav-item" data-page="profile" onclick="showPage('profile')"><span class="ico">●</span><span>Профиль</span></button>
+</div></nav>
 <div id="toast" class="toast"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, addDoc, query, orderBy, limit, onSnapshot, where, updateDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDCyrMVJ7rA_W0B2PHteqxmi8Y5Z2poBVg",
@@ -91,74 +326,14 @@ const firebaseConfig = {
   appId: "1:830776532395:web:c7fbe51b95ad1e9d7a46ee",
   measurementId: "G-07SWNNJGEW"
 };
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
-let currentUser = null, confirmationResult = null, recaptchaVerifier = null, emailMode = 'signup';
-const demoPosts = [
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),googleProvider=new GoogleAuthProvider();
+let currentUser=null,confirmationResult=null,recaptchaVerifier=null,emailMode='signup';
+const demoPosts=[
  {name:"UNIVERSE",handle:"@universe",time:"12 минут назад",text:"Добро пожаловать! Здесь каждый может создать собственное пространство. ✨",likes:24,comments:5,art:false},
  {name:"Сообщество",handle:"@community",time:"1 час назад",text:"Наша вселенная становится больше с каждым новым знакомством. 🌌",likes:51,comments:12,art:true}
 ];
-let posts=[...demoPosts], mine=[];
-function $(id){return document.getElementById(id)}
-window.showPage=function(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});};
+let posts=[...demoPosts],mine=[],personalData={name:'Гость',handle:'guest',bio:'Войди, чтобы сохранить свой профиль.'};
+const $=id=>document.getElementById(id);
+window.showPage=function(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='terminal')setTimeout(()=>$('commandInput')?.focus(),100);};
 function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-let toastTimer;window.toast=function(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3500);};
-function postHTML(p,i){return `<article class="card"><div class="post-head"><div class="avatar">${escapeHTML((p.name||'U')[0])}</div><div><div class="post-name">${escapeHTML(p.name)}</div><div class="post-time">${escapeHTML(p.handle)} · ${escapeHTML(p.time)}</div></div></div><div class="post-text">${escapeHTML(p.text)}</div>${p.art?'<div class="post-art">✦ UNIVERSE</div>':''}<div class="post-actions"><button onclick="likePost(${i},this)">♡ ${p.likes}</button><button onclick="toast('Комментарии скоро появятся')">▢ ${p.comments}</button><button onclick="toast('Функция публикации ссылки появится позже')">↗ Поделиться</button></div></article>`;}
-function render(){ $('feed').innerHTML=posts.map(postHTML).join('');$('explore-content').innerHTML=posts.map(postHTML).join('');$('my-posts').innerHTML=mine.length?mine.map(postHTML).join(''):'Пока публикаций нет.';$('postCount').textContent=mine.length;}
-window.publishPost=function(){const input=$('postInput'),text=input.value.trim();if(!text){toast('Сначала напиши текст публикации');return;}const p={name:currentUser?personalData.name:'Гость',handle:currentUser?'@'+personalData.handle:'@guest',time:'только что',text,likes:0,comments:0,art:false};posts.unshift(p);if(currentUser)mine.unshift(p);input.value='';render();showPage('home');toast(currentUser?'Публикация добавлена (пока локально).':'Публикация добавлена в демо-ленту. Войди, чтобы сохранять профиль.');};
-window.likePost=function(i,btn){posts[i].likes++;btn.classList.add('liked');btn.textContent='♥ '+posts[i].likes;};
-window.filterExplore=function(q){const found=posts.filter(p=>(p.text+p.name+p.handle).toLowerCase().includes(q.toLowerCase()));$('explore-content').innerHTML=found.map(postHTML).join('')||'<div class="empty">Ничего не найдено</div>';};
-let ideas=[{text:"Добавить возможность создавать опросы в публикациях.",author:"Участник",votes:7},{text:"Сделать поиск по сообществам и интересам.",author:"Участник",votes:4}];
-function renderIdeas(){$('ideas').innerHTML=ideas.map((idea,i)=>`<div class="card"><div class="row"><b>Идея от ${escapeHTML(idea.author)}</b><span class="muted">Предложение</span></div><p style="line-height:1.5">${escapeHTML(idea.text)}</p><button class="secondary" onclick="voteIdea(${i})">♡ Поддержать · ${idea.votes}</button></div>`).join('')||'<div class="empty">Пока идей нет. Будь первым!</div>';}
-window.submitIdea=function(){const input=$('ideaInput'),text=input.value.trim();if(!text){toast('Сначала напиши предложение');return;}ideas.unshift({text,author:currentUser?(personalData.name||'Участник'):'Гость',votes:0});input.value='';renderIdeas();toast('Идея добавлена в эту демо-сессию.');};
-window.voteIdea=function(i){ideas[i].votes++;renderIdeas();};
-window.toggleTheme=function(){document.body.classList.toggle('light');const light=document.body.classList.contains('light');localStorage.setItem('universe-theme',light?'light':'dark');$('themeToggle').textContent=light?'Светлая':'Тёмная';};
-if(localStorage.getItem('universe-theme')==='light')document.body.classList.add('light');$('themeToggle').textContent=document.body.classList.contains('light')?'Светлая':'Тёмная';
-
-function addAIMessage(text,who){const box=$('aiMessages'),item=document.createElement('div');item.className='card';item.style.cssText=who==='user'?'background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;max-width:90%;margin:0 0 0 auto':'background:var(--panel2);max-width:90%;margin:0';const name=document.createElement('b');name.textContent=who==='user'?'Ты':'Pluto';const body=document.createElement('p');body.textContent=text;body.style.cssText='margin:7px 0 0;line-height:1.5;white-space:pre-wrap';item.append(name,body);box.appendChild(item);box.scrollTop=box.scrollHeight;}
-function demoAIReply(message){const q=message.toLowerCase();if(q.includes('пост')||q.includes('публикац'))return 'Давай сделаем пост интереснее! Например: «Каждый день — новая возможность открыть что-то необычное. Что сегодня вдохновило тебя?»';if(q.includes('функц')||q.includes('умеет')||q.includes('возможност'))return 'В UNIVERSE уже есть лента, обзор, публикации, профиль, настройки и Книга предложений. Чаты и настоящий ИИ будут развиваться дальше.';if(q.includes('иде')||q.includes('предлож'))return 'Идея: добавить тематические сообщества, совместные подборки публикаций и опросы.';return 'Я получил твоё сообщение! Сейчас это демонстрационный режим. Настоящую языковую модель подключим отдельно через защищённый сервер.';}
-window.sendAIMessage=function(){const input=$('aiInput'),message=input.value.trim();if(!message)return;addAIMessage(message,'user');input.value='';setTimeout(()=>addAIMessage(demoAIReply(message),'ai'),350);};
-window.aiQuick=function(message){$('aiInput').value=message;window.sendAIMessage();};
-
-let personalData={name:'Гость',handle:'guest',bio:'Войди, чтобы сохранить свой профиль.'};
-function refreshPersonal(){const n=$('profileName'),h=$('profileHandle'),b=$('profileBio'),a=$('profileAvatar'),ca=$('composerAvatar');if(n)n.textContent=personalData.name;if(h)h.textContent='@'+personalData.handle;if(b)b.textContent=personalData.bio||'Пока нет описания.';const initial=(personalData.name||'U').trim().charAt(0).toUpperCase();if(a)a.textContent=initial;if(ca)ca.textContent=initial;}
-window.openPersonalData=function(){$('editName').value=personalData.name;$('editHandle').value=personalData.handle;$('editBio').value=personalData.bio;showPage('personal');};
-window.savePersonalData=async function(){if(!currentUser){toast('Сначала войди в аккаунт.');showPage('registration');return;}const name=$('editName').value.trim(),handle=$('editHandle').value.trim().replace(/^@/,'').replace(/[^a-zA-Z0-9_.]/g,''),bio=$('editBio').value.trim();if(!name||!handle){toast('Укажи имя и никнейм');return;}personalData={name,handle,bio};try{await setDoc(doc(db,'users',currentUser.uid),{...personalData,email:currentUser.email||null,phoneNumber:currentUser.phoneNumber||null,updatedAt:serverTimestamp()},{merge:true});await updateProfile(currentUser,{displayName:name});refreshPersonal();showPage('profile');toast('Профиль сохранён в Firebase.');}catch(e){console.error(e);toast('Не удалось сохранить профиль: '+friendlyError(e));}};
-
-function friendlyError(e){const code=e?.code||'';const map={
- 'auth/popup-closed-by-user':'Окно входа было закрыто.',
- 'auth/unauthorized-domain':'Этот домен не добавлен в Firebase Authentication → Settings → Authorized domains.',
- 'auth/operation-not-allowed':'Этот способ входа не включён в Firebase Authentication.',
- 'auth/email-already-in-use':'Этот адрес уже зарегистрирован. Попробуй войти.',
- 'auth/invalid-email':'Проверь адрес электронной почты.',
- 'auth/weak-password':'Пароль должен содержать минимум 6 символов.',
- 'auth/invalid-credential':'Неверная почта или пароль.',
- 'auth/user-disabled':'Этот аккаунт отключён.',
- 'auth/too-many-requests':'Слишком много попыток. Попробуй позже.',
- 'auth/invalid-phone-number':'Введи номер в международном формате, например +7XXXXXXXXXX.',
- 'auth/invalid-verification-code':'Неверный SMS-код.',
- 'auth/code-expired':'Срок действия SMS-кода истёк. Запроси новый.',
- 'auth/captcha-check-failed':'Проверка reCAPTCHA не прошла. Обнови страницу и попробуй снова.',
- 'auth/billing-not-enabled':'Для SMS могут потребоваться настройки тарифного плана Firebase.'
-};return map[code]||e?.message||'Неизвестная ошибка Firebase.';}
-
-window.setEmailMode=function(mode){emailMode=mode;$('emailSignupTab').classList.toggle('active',mode==='signup');$('emailLoginTab').classList.toggle('active',mode==='login');$('authName').style.display=mode==='signup'?'block':'none';$('emailSubmit').textContent=mode==='signup'?'Создать аккаунт':'Войти';};
-window.submitEmailAuth=async function(){const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName').value.trim();if(!email||!password){toast('Введи почту и пароль.');return;}try{if(emailMode==='signup'){if(password.length<6){toast('Пароль должен содержать минимум 6 символов.');return;}const cred=await createUserWithEmailAndPassword(auth,email,password);if(name)await updateProfile(cred.user,{displayName:name});await setDoc(doc(db,'users',cred.user.uid),{name:name||'Новый пользователь',handle:makeHandle(name||email.split('@')[0]),bio:'',email,createdAt:serverTimestamp()},{merge:true});toast('Аккаунт создан!');}else{await signInWithEmailAndPassword(auth,email,password);toast('Вход выполнен!');}}catch(e){console.error(e);toast(friendlyError(e));}};
-function makeHandle(s){return String(s).toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,24)||'universe_user';}
-window.signInGoogle=async function(){try{await signInWithPopup(auth,googleProvider);toast('Вход через Google выполнен!');}catch(e){console.error(e);toast(friendlyError(e));}};
-function clearRecaptcha(){if(recaptchaVerifier){try{recaptchaVerifier.clear();}catch(e){}recaptchaVerifier=null;}}
-function setupRecaptcha(){if(recaptchaVerifier)return recaptchaVerifier;recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal',callback:()=>{},'expired-callback':()=>{toast('Проверка reCAPTCHA истекла. Пройди её ещё раз.');}});return recaptchaVerifier;}
-window.sendPhoneCode=async function(){const phone=$('phoneNumber').value.trim();if(!/^\+[1-9]\d{7,14}$/.test(phone)){toast('Введи номер в международном формате, например +7XXXXXXXXXX.');return;}try{const verifier=setupRecaptcha();confirmationResult=await signInWithPhoneNumber(auth,phone,verifier);toast('SMS отправлено. Введи код из сообщения.');}catch(e){console.error(e);clearRecaptcha();toast(friendlyError(e));}};
-window.verifyPhoneCode=async function(){const code=$('smsCode').value.trim();if(!confirmationResult){toast('Сначала запроси SMS-код.');return;}if(!code){toast('Введи код из SMS.');return;}try{await confirmationResult.confirm(code);confirmationResult=null;clearRecaptcha();toast('Номер подтверждён, вход выполнен!');}catch(e){console.error(e);toast(friendlyError(e));}};
-window.signOutUser=async function(){try{await signOut(auth);toast('Ты вышел из аккаунта.');}catch(e){toast(friendlyError(e));}};
-
-async function loadUserProfile(user){const ref=doc(db,'users',user.uid);try{const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();personalData={name:d.name||user.displayName||'Пользователь',handle:d.handle||makeHandle(user.email||user.phoneNumber||'universe_user'),bio:d.bio||''};}else{personalData={name:user.displayName||'Новый пользователь',handle:makeHandle(user.email||user.phoneNumber||'universe_user'),bio:''};await setDoc(ref,{...personalData,email:user.email||null,phoneNumber:user.phoneNumber||null,createdAt:serverTimestamp()},{merge:true});}refreshPersonal();}catch(e){console.error(e);personalData={name:user.displayName||'Пользователь',handle:makeHandle(user.email||user.phoneNumber||'universe_user'),bio:''};refreshPersonal();toast('Вход выполнен, но профиль не загрузился. Проверь правила Firestore.');}}
-onAuthStateChanged(auth,async user=>{currentUser=user;$('signOutButton').style.display=user?'block':'none';$('profileAuthButton').textContent=user?'Аккаунт подключён':'Войти';$('authStatus').textContent=user?`Выполнен вход: ${user.email||user.phoneNumber||user.displayName||user.uid}`:'Ты не вошёл в аккаунт. Можно пользоваться демо-режимом или войти ниже.';if(user){await loadUserProfile(user);}else{personalData={name:'Гость',handle:'guest',bio:'Войди, чтобы сохранить свой профиль.'};refreshPersonal();}setEmailMode(emailMode);});
-
-render();renderIdeas();refreshPersonal();
-</script>
-</body>
-</html>
+let toastTimer;window.toast=function(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3
